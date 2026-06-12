@@ -22,23 +22,27 @@
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     try {
         include "conexao.php";
-        // recuperando 
-        $codigo = $_POST['codigo'];
-        $produto = $_POST['produto'];
-        $descricao = $_POST['descricao'];
-        $data = $_POST['data'];
-        $valor = $_POST['valor'];
-        $target_dir = "img/";
+
+        $modelo  = $_POST['modelo'];
+        $marca   = $_POST['marca'];
+        $motor   = $_POST['motor'];
+        $dataCad = $_POST['dataCad'];
+
+        $target_dir  = "img/";
         $target_file = $target_dir . basename($_FILES["foto"]["name"]);
-        $arquivo = basename($_FILES["foto"]["name"]);
-        // criando a linha de INSERT
-        $sql = "insert into tabelaimg (codigo,produto, descricao, data, valor, imagem) values ('$codigo','$produto', '$descricao', '$data', $valor, '$arquivo')";
+        $arquivo     = basename($_FILES["foto"]["name"]);
+
+        $sql = "INSERT INTO tabelaimg (Modelo, Marca, Motor, DataCad, Imagem)
+                VALUES ('$modelo', '$marca', '$motor', '$dataCad', '$arquivo')";
+
         $resultado = $conexao->query($sql);
+
         if (move_uploaded_file($_FILES["foto"]["tmp_name"], $target_file)) {
-            $mensagem = "The file " . htmlspecialchars(basename($_FILES["foto"]["name"])) . " has been uploaded.";
+            $mensagem = "Imagem " . htmlspecialchars(basename($_FILES["foto"]["name"])) . " enviada com sucesso.";
         } else {
-            $mensagem = "Sorry, there was an error uploading your file.";
+            $mensagem = "Erro ao enviar a imagem.";
         }
+
         echo <<<ALERT
             <div class="alert alert-info container alert-dismissible fade show" role="alert">
                 <h2>Cadastrado com sucesso!<br>
@@ -64,33 +68,40 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <body>
     <main class="container">
-        <h3>Semana 01 - Exemplo 13 - Listagem Geral de Produtos - Imagem</h3>
-        <form name="produto" action="incluir.php" method="post" enctype="multipart/form-data">
-            <b>Código:</b> <input type="number" name="codigo" required="required"><br><br>
-            <b>Produto:</b> <input type="text" name="produto" maxlength='80' style="width:550px"><br><br>
-            <b>Descrição: </b><br><textarea name="descricao" rows='3' cols='100'
-                style="resize: none;"></textarea><br><br>
-            <b>Data: </b> <input type="date" name="data"><br><br>
-            <b>Valor: R$ </b><input type="number" step="0.01" name="valor"> <br><br>
+        <h3>Semana 01 - Exemplo 13 - Cadastro de Motos - Imagem</h3>
+        <form name="moto" action="incluir.php" method="post" enctype="multipart/form-data">
+
+            <b>Modelo:</b>
+            <input type="text" name="modelo" maxlength="50" style="width:400px" required><br><br>
+
+            <b>Marca:</b>
+            <input type="text" name="marca" maxlength="30" style="width:300px"><br><br>
+
+            <b>Motor:</b>
+            <input type="text" name="motor" maxlength="20" style="width:200px"><br><br>
+
+            <b>Data de Cadastro:</b>
+            <input type="datetime-local" name="dataCad"><br><br>
+
             <input type="file" name="foto" id="imagemnova" accept="image/*"><br><br>
             <p>Pré-visualização:</p>
             <img src="img/SemImagem.png" id="preview" class="img-fluid img-thumbnail shadow mb-2 foto" alt="sem imagem"><br>
+
             <input type="submit" class="btn btn-secondary" value="Ok">&nbsp;&nbsp;
             <input type="reset" class="btn btn-dark" value="Limpar">&nbsp;&nbsp;
             <a href="index.php" class="btn btn-primary">Cancelar</a>
         </form>
     </main>
+
     <script>
         document.getElementById('imagemnova').addEventListener('change', function (event) {
-            const file = event.target.files[0]; // Pega o primeiro arquivo selecionado
-
-            // Cria um objeto URL temporário para exibir a imagem
+            const file = event.target.files[0];
             const reader = new FileReader();
             reader.onload = function (e) {
                 const img = document.getElementById('preview');
                 img.src = e.target.result;
             };
-            reader.readAsDataURL(file); // Lê o arquivo como Base64
+            reader.readAsDataURL(file);
         });
     </script>
 </body>

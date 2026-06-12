@@ -55,57 +55,50 @@
 			$sql = "";
 			if ($_SERVER["REQUEST_METHOD"] == "POST") {
 				$filtro = $_POST["filtro"];
-				$sql = "select * from tabelaimg where produto like '%$filtro%' order by produto";
+				$sql = "select * from tabelaimg where Modelo like '%$filtro%' order by Modelo";
 			} else {
-				$sql = "select * from tabelaimg order by produto";
+				$sql = "select * from tabelaimg order by Modelo";
 			}
 
 			$query = $conexao->query($sql);
-			// if (!$query) {
-			// 	die('Query Inválida: ' . @mysqli_error($conexao));
-			// }
+
 			echo <<<DOC
 				<table class="table table-info table-hover">
-							<tr>
-								<th width="30px">Id</th>
-								<th width="100px">Código</th>
-								<th width="250px">Produto</th>
-								<th width="100px">Valor</th>
-								<th width="100px">Produto</th>
-								<th width="200px">Ações</th>
-							</tr>\n
+					<tr>
+						<th width="30px">Id</th>
+						<th width="150px">Modelo</th>
+						<th width="100px">Marca</th>
+						<th width="100px">Motor</th>
+						<th width="100px">Data Cad.</th>
+						<th width="100px">Imagem</th>
+						<th width="200px">Ações</th>
+					</tr>\n
 				DOC;
 
 			while ($dados = mysqli_fetch_array($query)) {
 				echo "\t\t\t<tr>\n";
-				echo "\t\t\t\t<td class=\"centraliza\">{$dados['id']}</td>\n";
-				echo "\t\t\t\t<td>" . $dados['codigo'] . "</td>\n";
-				echo "\t\t\t\t<td>" . $dados['produto'] . "</td>\n";
-				echo "\t\t\t\t<td> R$ " . number_format($dados['valor'], 2, ",", ".") . "</td>\n";
-				// buscando a na pasta imagem
-				if (empty($dados['imagem'])) {
+				echo "\t\t\t\t<td class=\"centraliza\">{$dados['Id']}</td>\n";
+				echo "\t\t\t\t<td>" . $dados['Modelo'] . "</td>\n";
+				echo "\t\t\t\t<td>" . $dados['Marca'] . "</td>\n";
+				echo "\t\t\t\t<td>" . $dados['Motor'] . "</td>\n";
+				echo "\t\t\t\t<td>" . date('d/m/Y', strtotime($dados['DataCad'])) . "</td>\n";
+
+				if (empty($dados['Imagem'])) {
 					$imagem = "SemImagem.png";
 				} else {
-					$imagem = $dados['imagem'];
+					$imagem = $dados['Imagem'];
 				}
-				//$id_del = $dados['id'];
-				$id = base64_encode($dados['id']);
+
+				$id = base64_encode($dados['Id']);
 				echo "\t\t\t\t<td>
 					<a href=\"verproduto.php?id=$id\">
 						<img src=\"img/$imagem\" class=\"foto img-thumbnail shadow\">
 					</a>
 				</td>\n";
 				echo "\t\t\t\t<td>
-					<a href=\"verproduto.php?id=$id\" class=\"btn btn-primary\">
-						Visualizar
-					</a>&nbsp;&nbsp;
-					<a href=\"editar.php?id=$id\" class=\"btn btn-primary\">
-						Editar
-					</a>&nbsp;&nbsp
-					<!-- Acrescentado para apagar e chamar o modal -->
-					<a href=\"#\" class=\"btn btn-primary\" data-bs-toggle=\"modal\" data-bs-target=\"#excluirModal\" data-produto=\"$id\">
-						Apagar
-					</a>
+					<a href=\"verproduto.php?id=$id\" class=\"btn btn-primary\">Visualizar</a>&nbsp;&nbsp;
+					<a href=\"editar.php?id=$id\" class=\"btn btn-primary\">Editar</a>&nbsp;&nbsp;
+					<a href=\"#\" class=\"btn btn-primary\" data-bs-toggle=\"modal\" data-bs-target=\"#excluirModal\" data-produto=\"$id\">Apagar</a>
 				</td>\n";
 				echo "\t\t\t</tr>\n";
 			}

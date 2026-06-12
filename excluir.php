@@ -24,27 +24,19 @@
         <?php
         try {
             include "conexao.php";
-            // recuperando 
-            // recuperando a informação da URL
-            // verifica se parâmetro está correto e dento da normalidade 
+
             if (isset($_GET['id']) && is_numeric(base64_decode($_GET['id']))) {
                 $id = base64_decode($_GET['id']);
             } else {
-                //ob_start(); // Inicia o Output Buffer
                 header("Location: index.php");
             }
 
-            // criando a linha do  DELETE
-            $sql = "delete from tabelaimg where id=$id";
-
-            // executando instrução SQL
+            $sql = "DELETE FROM tabelaimg WHERE Id = $id";
             $resultado = $conexao->query($sql);
 
             echo <<<ALERT
                 <div class="alert alert-info container alert-dismissible fade show" role="alert">
-                    <h2>Aconteceu um erro:<br>
-                        Excluido com sucesso!
-                    </h2>
+                    <h2>Excluído com sucesso!</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     <a href="index.php" class="btn btn-primary">Voltar</a>
                 </div>\n
