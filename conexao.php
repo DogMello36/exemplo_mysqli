@@ -3,8 +3,8 @@
 
 	$host = "sql206.infinityfree.com";
 	$user = "if0_42183795";
-	$pass = "eYL73L9jWoJEWp ";
-	$banco = "if0_42183795_XXX";
+	$pass = "eYL73L9jWoJEWp";
+	$banco = "if0_42183795_banco";
 
 	try {
 		$conexao = new mysqli($host, $user, $pass, $banco);
