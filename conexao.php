@@ -1,10 +1,10 @@
 <?php
 	mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-	$host = "localhost";
+	$host = "sql206.infinityfree.com";
 	$user = "if0_42183795";
 	$pass = "eYL73L9jWoJEWp ";
-	$banco = "banco";
+	$banco = "if0_42183795_XXX";
 
 	try {
 		$conexao = new mysqli($host, $user, $pass, $banco);
