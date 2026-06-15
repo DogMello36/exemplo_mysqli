@@ -2,8 +2,8 @@
 	mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 	$host = "localhost";
-	$user = "root";
-	$pass = "";
+	$user = "if0_42183795";
+	$pass = "eYL73L9jWoJEWp ";
 	$banco = "banco";
 
 	try {
